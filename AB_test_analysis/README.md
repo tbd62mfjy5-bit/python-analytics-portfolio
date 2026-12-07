@@ -5,7 +5,7 @@ A Python and SQL portfolio project that extracts multi-variant A/B testing data 
 ## Interactive Dashboard
 
 An interactive Tableau Public dashboard has been built to visualize the test variants and conversion metrics:
-👉 [View A/B Test Dashboard on Tableau Public](https://public.tableau.com/app/profile/yehor.kahadii/viz/A_Btest_17959902481480/Dashboard1?publish=yes$0)[cite: 3]
+👉 [View A/B Test Dashboard on Tableau Public](https://public.tableau.com/app/profile/yehor.kahadii/viz/A_Btest_17959902481480/Dashboard1?publish=yes$0)
 
 ## What it does
 
