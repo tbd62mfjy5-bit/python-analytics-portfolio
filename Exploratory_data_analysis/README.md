@@ -1,55 +1,35 @@
 # Exploratory Data Analysis (EDA) for Online Store
 
-This project focuses on performing an Exploratory Data Analysis (EDA) for an online store using Python and Jupyter Notebook in Google Colab. The goal of the analysis is to clean the dataset, uncover hidden patterns, analyze sales performance across products and regions, and extract valuable business insights.
+An exploratory data analysis project built in **Python** (`Google Colab` / `Jupyter Notebook`) to audit, clean, merge, and visualize online store order, product, and country data[cite: 13, 14].
 
----
+## What it does
 
-## Dataset Structure
+The notebook (`Exploratory_data_analysis_for_online_store.ipynb`) performs data preparation, metric calculation, and visual exploration across products, sales channels, and countries[cite: 13, 14]:
 
-The project utilizes three primary datasets:
-1. **`products.csv`** — Information about products (assortment, item types, etc.).
-2. **`events.csv`** — Order logs (order and ship dates, priorities, sales channels, units sold, unit prices, and unit costs).
-3. **`countries.csv`** — Country reference table (regions, sub-regions, and country codes).
+- **Data Cleaning & Validation**: Checks missing values in `events`, drops rows missing `Country Code` or `Units Sold` (`1,246` rows retained after dropping nulls), parses `Order Date` and `Ship Date` (`%m/%d/%Y`) to `datetime64[ns]`, standardizes object columns with `.str.strip().str.upper()`, removes duplicates, and verifies there are no rows where `Unit Price < Unit Cost`[cite: 14].
+- **Country Reference Adjustments & Merging**: Updates `Namibia` (`alpha-2` = `'NA'`) and `Antarctica` (`alpha-2` = `'AQ'`, `region` = `'Antarctica'`, `sub-region` = `'Antarctica'`) in `countries`, renames join keys (`id` -> `Product ID`, `alpha-3` -> `Country Code`), and merges `events`, `products`, and `countries` using left joins[cite: 14].
+- **Financial & Channel Metrics**: Computes `Profit` (`Unit Price - Unit Cost`), `Profit From Order` (`Profit * Units Sold`), `Total_Income`, and `Total_Cost`, and reports overall order count, total profit, unique country count in the merged frame, and `ONLINE` vs. `OFFLINE` shares[cite: 14].
+- **Visualizations**: Builds a 2x2 `matplotlib` bar chart grid by `item_type` (income, cost, profit, units sold), a 2x2 `Plotly` choropleth map grid by country name (`Price`, `Cost`, `Profit`, `Popularity`), and a 2x2 `matplotlib` pie chart grid comparing `ONLINE` and `OFFLINE` sales channels[cite: 14].
 
----
+## Datasets used
 
-## Key Steps & Analysis Workflow
+- `products.csv` — Product catalog attributes (`id`, `item_type`, etc.)[cite: 13, 14]
+- `events.csv` — Order records (`Order ID`, `Order Date`, `Ship Date`, `Order Priority`, `Country Code`, `Product ID`, `Sales Channel`, `Units Sold`, `Unit Price`, `Unit Cost`)[cite: 14]
+- `countries.csv` — Country reference data (`name`, `alpha-2`, `alpha-3`, `region`, `sub-region`, etc.)[cite: 14]
 
-1. **Environment Setup & Data Loading:**
-   * Mounting Google Drive to load datasets directly within Google Colab.
-   * Importing essential Data Science libraries (`Pandas`, `NumPy`, `Matplotlib`, `Seaborn`, `Plotly`).
+## Key findings in the notebook outputs
 
-2. **Data Cleaning & Preprocessing:**
-   * Handling specific country code adjustments (e.g., Namibia and Antarctica formatting).
-   * Identifying and dropping missing values and duplicate rows.
-   * Converting order and shipping date strings into proper `datetime` objects.
-   * Standardizing text data (string stripping and upper casing).
-   * Validating logical constraints (e.g., ensuring `Unit Price` is never lower than `Unit Cost`).
+- **Dataset & Channels**: After dropping missing `Country Code` and `Units Sold` values, the working `events` dataset contains `1,246` rows across `10` columns, with `ONLINE` accounting for `~50.16%` and `OFFLINE` for `~49.84%` in the merged `df` (`45` unique `Country Code` values)[cite: 14].
+- **Profitability**: Total `Profit From Order` across the merged dataset equals `473,709,035.06`[cite: 14].
+- **Product & Geographic Views**: Multi-panel bar charts highlight differences in revenue, cost, profit, and unit volume across product categories (`item_type`), while interactive choropleth maps compare country-level revenue, cost, profit, and order counts[cite: 14].
 
-3. **Data Merging & Feature Engineering:**
-   * Merging datasets using `Product ID` and `Country Code`.
-   * Calculating core business metrics: unit profit (`Profit`), total order profit (`Profit From Order`), total income, and total costs.
+## Notes / assumptions
 
-4. **Exploratory Data Analysis (EDA) & Visualization:**
-   * **General Metrics:** Computing total orders, total profit, unique countries count, and the ratio between online and offline sales channels.
-   * **Product Performance:** Generating multi-panel subplots analyzing income, cost, profit, and popularity by product type.
-   * **Logistics & Delivery Analysis:** Analyzing average delivery times (`Delivery Days`) grouped by product type, country, and region.
-   * **Interactive Choropleth Maps:** Building global geographic visualizations using `Plotly` to display price, cost, profit, and popularity distribution across countries.
+- Designed for **Google Colab** (`drive.mount('/content/drive')` and `%cd /content/drive/MyDrive/mate`)[cite: 14].
+- `countries` is renamed using `alpha-3` -> `Country Code` prior to merging with `events`, and row counts (`len(df)`) reflect post-merge rows rather than distinct `Order ID`s[cite: 14].
+- Delivery duration (`Ship Date - Order Date`) is not yet computed in the notebook cells, and `seaborn` is imported without active chart calls[cite: 13, 14].
 
----
+## How to use
 
-## Technologies & Libraries
-
-* **Python**
-* **Google Colab / Jupyter Notebook**
-* **Pandas & NumPy** — Data manipulation and analysis.
-* **Matplotlib & Seaborn** — Static data visualization.
-* **Plotly** — Interactive mapping and plotting.
-
----
-
-## How to Run the Project
-
-1. Open or download the Jupyter Notebook file `Exploratory_data_analysis_for_online_store.ipynb`.
-2. Upload `products.csv`, `events.csv`, and `countries.csv` to your Google Drive directory (by default, the notebook looks in `/content/drive/MyDrive/mate`).
-3. Open the notebook in Google Colab and run all cells sequentially.
+1. Place `products.csv`, `events.csv`, and `countries.csv` in `/content/drive/MyDrive/mate` (or update the path in the setup cell)[cite: 13, 14].
+2. Open `Exploratory_data_analysis_for_online_store.ipynb` in Google Colab or Jupyter Notebook and run the cells sequentially[cite: 13, 14].
